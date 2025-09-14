@@ -90,7 +90,7 @@ export default function ApiDemoPage() {
         <div className="border rounded-lg p-4">
           <h3 className="text-lg font-medium mb-2">用户列表</h3>
           {usersLoading && <p className="text-blue-500">加载中...</p>}
-          {usersError && <p className="text-red-500">错误: {usersError.message}</p>}
+          {usersError && <p className="text-destructive">错误: {usersError.message}</p>}
           {users && (
             <div className="space-y-2">
               {users.slice(0, 5).map((user) => (

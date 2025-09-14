@@ -1,5 +1,198 @@
 @import "tailwindcss";
 
+/* 重置 Tailwind 默认样式，确保 CSS 变量优先级 */
+* {
+  box-sizing: border-box;
+}
+
+/* 自定义样式重置 - 替代 Tailwind 的 preflight */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: rgb(var(--color-border));
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+}
+
+body {
+  margin: 0;
+  line-height: inherit;
+}
+
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+b, strong {
+  font-weight: bolder;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-geist-mono, ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace);
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  font-size: 1em;
+}
+
+small {
+  font-size: 80%;
+}
+
+sub, sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+table {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+button, input, optgroup, select, textarea {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 100%;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  /* margin: 0;
+  padding: 0; */
+}
+
+button, select {
+  text-transform: none;
+}
+
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) {
+  -webkit-appearance: button;
+  appearance: button;
+  background-color: transparent;
+  background-image: none;
+}
+
+:-moz-focusring {
+  outline: auto;
+}
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+progress {
+  vertical-align: baseline;
+}
+
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+  height: auto;
+}
+
+[type="search"] {
+  -webkit-appearance: textfield;
+  appearance: textfield;
+  outline-offset: -2px;
+}
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  font: inherit;
+}
+
+summary {
+  display: list-item;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol, ul, menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+dialog {
+  padding: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder, textarea::placeholder {
+  opacity: 1;
+  color: rgb(var(--color-muted-foreground));
+}
+
+button, [role="button"] {
+  cursor: pointer;
+}
+
+disabled {
+  cursor: default;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none;
+}
+
 /* 基础变量定义 - 默认使用暗黑模式 */
 :root {
   /* 暗色主题作为默认 */
@@ -20,6 +213,8 @@
   --color-ring: 59 130 246; /* blue-500 */
   --color-destructive: 239 68 68; /* red-500 */
   --color-destructive-foreground: 255 255 255; /* white */
+  --color-error: 239 68 68; /* red-500 */
+  --color-error-foreground: 255 255 255; /* white */
 }
 
 /* 亮色主题 - 当明确切换到亮色模式时使用 */
@@ -27,7 +222,7 @@
 .light {
   --color-background: 248 250 252; /* slate-50 - 主背景改为浅灰 */
   --color-foreground: 15 23 42; /* slate-900 */
-  --color-primary: 59 130 246; /* blue-500 */
+  --color-primary: 102 204 255; /* #6cf */
   --color-primary-foreground: 255 255 255; /* white */
   --color-secondary: 241 245 249; /* slate-100 */
   --color-secondary-foreground: 15 23 42; /* slate-900 */
@@ -39,21 +234,98 @@
   --color-card-foreground: 15 23 42; /* slate-900 */
   --color-border: 226 232 240; /* slate-200 */
   --color-input: 255 255 255; /* white */
-  --color-ring: 59 130 246; /* blue-500 */
+  --color-ring: 102 204 255; /* #6cf */
   --color-destructive: 239 68 68; /* red-500 */
   --color-destructive-foreground: 255 255 255; /* white */
+  --color-error: 239 68 68; /* red-500 */
+  --color-error-foreground: 255 255 255; /* white */
 }
 
 /* 暗色主题 - 与默认主题保持一致，已在:root中定义 */
 
-/* 通用样式 */
+/* 通用样式 - 使用 !important 确保覆盖 Tailwind 默认样式 */
 body {
-  background-color: rgb(var(--color-background));
-  color: rgb(var(--color-foreground));
-  font-family: var(--font-geist-sans, ui-sans-serif, system-ui);
-  line-height: 1.5;
+  background-color: rgb(var(--color-background)) !important;
+  color: rgb(var(--color-foreground)) !important;
+  font-family: var(--font-geist-sans, ui-sans-serif, system-ui) !important;
+  line-height: 1.5 !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+确保所有元素继承正确的颜色
+html {
+  background-color: rgb(var(--color-background)) !important;
+  color: rgb(var(--color-foreground)) !important;
+}
+
+/* 重置常见元素的默认样式 */
+h1, h2, h3, h4, h5, h6 {
+  color: rgb(var(--color-foreground)) !important;
+}
+
+/* 移除这个规则，因为它会覆盖 Tailwind 的颜色类 */
+/* p, span, div {
+  color: inherit;
+} */
+
+/* 确保 Tailwind 颜色类能够正常工作 */
+.text-destructive {
+  color: rgb(var(--color-destructive)) !important;
+}
+
+.text-destructive-foreground {
+  color: rgb(var(--color-destructive-foreground)) !important;
+}
+
+.border-destructive {
+  border-color: rgb(var(--color-destructive)) !important;
+}
+
+.text-primary {
+  color: rgb(var(--color-primary)) !important;
+}
+
+.text-primary-foreground {
+  color: rgb(var(--color-primary-foreground)) !important;
+}
+
+.text-muted-foreground {
+  color: rgb(var(--color-muted-foreground)) !important;
+}
+
+.text-card-foreground {
+  color: rgb(var(--color-card-foreground)) !important;
+}
+
+/* 确保输入框使用正确的背景色 */
+input, textarea, select {
+  background-color: rgb(var(--color-input)) !important;
+  color: rgb(var(--color-foreground)) !important;
+  border-color: rgb(var(--color-border)) !important;
+}
+
+/* 输入框错误状态样式 */
+input.error, textarea.error, select.error {
+  border-color: rgb(var(--color-destructive)) !important;
+  box-shadow: 0 0 0 1px rgb(var(--color-destructive)) !important;
+}
+
+input.error:focus, textarea.error:focus, select.error:focus {
+  border-color: rgb(var(--color-destructive)) !important;
+  box-shadow: 0 0 0 2px rgb(var(--color-destructive) / 0.2) !important;
+}
+
+/* 输入框正常状态焦点样式 */
+input:focus, textarea:focus, select:focus {
+  border-color: rgb(var(--color-primary)) !important;
+  box-shadow: 0 0 0 2px rgb(var(--color-primary) / 0.2) !important;
+}
+
+/* 确保按钮使用正确的颜色 */
+button {
+  background-color: rgb(var(--color-primary)) !important;
+  color: rgb(var(--color-primary-foreground)) !important;
 }
 
 /* 滚动条样式 */

@@ -40,6 +40,10 @@ const config: Config = {
           DEFAULT: 'rgb(var(--color-destructive) / <alpha-value>)',
           foreground: 'rgb(var(--color-destructive-foreground) / <alpha-value>)',
         },
+        error: {
+          DEFAULT: 'rgb(var(--color-error) / <alpha-value>)',
+          foreground: 'rgb(var(--color-error-foreground) / <alpha-value>)',
+        },
       },
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui'],

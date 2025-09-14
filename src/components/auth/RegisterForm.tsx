@@ -56,15 +56,15 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
   }
 
   return (
-    <div className="w-full max-w-md mx-auto p-6 bg-card rounded-lg shadow-lg border border-gray-200">
+      <div className="w-full max-w-md mx-auto p-6 bg-card rounded-lg shadow-lg border border-border">
       <h2 className="text-2xl font-bold text-center text-card-foreground mb-6">{t('auth.register')}</h2>
       
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div>
           <label htmlFor="email" className={`block text-sm font-medium mb-1 ${
-            errors.email ? 'text-red-500' : 'text-card-foreground'
+            errors.email ? 'text-destructive' : 'text-card-foreground'
           }`}>
-            {t('auth.email')} <span className="text-red-500">*</span>
+            {t('auth.email')} <span className="text-destructive">*</span>
           </label>
           <input
             type="email"
@@ -73,21 +73,23 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
               validate: formValidators.email,
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-blue-300 ${
-              errors.email ? 'border-red-500' : 'border-gray-200'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.email 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder={t('auth.email_placeholder')}
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-500">{errors.email.message}</p>
+            <p className="mt-1 text-sm text-destructive">{errors.email.message}</p>
           )}
         </div>
 
         <div>
           <label htmlFor="password" className={`block text-sm font-medium mb-1 ${
-            errors.password ? 'text-red-500' : 'text-card-foreground'
+            errors.password ? 'text-destructive' : 'text-card-foreground'
           }`}>
-            {t('auth.password')} <span className="text-red-500">*</span>
+            {t('auth.password')} <span className="text-destructive">*</span>
           </label>
           <input
             type="password"
@@ -96,13 +98,15 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
               validate: formValidators.password,
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-blue-300 ${
-              errors.password ? 'border-red-500' : 'border-gray-200'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.password 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder={t('auth.password_placeholder')}
           />
           {errors.password && (
-            <p className="mt-1 text-sm text-red-500">{errors.password.message}</p>
+            <p className="mt-1 text-sm text-destructive">{errors.password.message}</p>
           )}
           <p className="mt-1 text-xs text-muted-foreground">
             8-20位，必须包含数字、字母和特殊字符
@@ -111,9 +115,9 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
 
         <div>
           <label htmlFor="code" className={`block text-sm font-medium mb-1 ${
-            errors.code ? 'text-red-500' : 'text-card-foreground'
+            errors.code ? 'text-destructive' : 'text-card-foreground'
           }`}>
-            {t('auth.verification_code')} <span className="text-red-500">*</span>
+            {t('auth.verification_code')} <span className="text-destructive">*</span>
           </label>
           <input
             type="text"
@@ -123,19 +127,21 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
               validate: formValidators.verificationCode,
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-blue-300 ${
-              errors.code ? 'border-red-500' : 'border-gray-200'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.code 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder="请输入6位验证码"
           />
           {errors.code && (
-            <p className="mt-1 text-sm text-red-500">{errors.code.message}</p>
+            <p className="mt-1 text-sm text-destructive">{errors.code.message}</p>
           )}
         </div>
 
         <div>
           <label htmlFor="invitationCode" className={`block text-sm font-medium mb-1 ${
-            errors.invitationCode ? 'text-red-500' : 'text-card-foreground'
+            errors.invitationCode ? 'text-destructive' : 'text-card-foreground'
           }`}>
             {t('auth.invitation_code')}
           </label>
@@ -146,26 +152,28 @@ export default function RegisterForm({ onSwitchToLogin, onRegisterSuccess }: Reg
               validate: (value) => formValidators.invitationCode(value || ''),
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-blue-300 ${
-              errors.invitationCode ? 'border-red-500' : 'border-gray-200'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.invitationCode 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder="请输入邀请码（可选）"
           />
           {errors.invitationCode && (
-            <p className="mt-1 text-sm text-red-500">{errors.invitationCode.message}</p>
+            <p className="mt-1 text-sm text-destructive">{errors.invitationCode.message}</p>
           )}
         </div>
 
         {submitError && (
-          <div className="p-3 bg-red-50 border border-red-200 rounded-md">
-            <p className="text-sm text-red-500">{submitError}</p>
+          <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-md">
+            <p className="text-sm text-destructive">{submitError}</p>
           </div>
         )}
 
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-blue-700 text-white py-2 px-4 rounded-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="w-full bg-primary text-primary-foreground py-2 px-4 rounded-md hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           {isLoading ? t('auth.registering') : t('auth.register')}
         </button>

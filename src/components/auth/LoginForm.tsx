@@ -52,9 +52,11 @@ export default function LoginForm({ onSwitchToRegister }: LoginFormProps) {
               validate: formValidators.identifier,
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-ring ${
-              errors.identifier ? 'border-destructive' : 'border-border'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.identifier 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder={t('auth.email_or_phone_placeholder')}
           />
           {errors.identifier && (
@@ -75,9 +77,11 @@ export default function LoginForm({ onSwitchToRegister }: LoginFormProps) {
               validate: formValidators.password,
               onChange: handleInputChange
             })}
-            className={`w-full px-3 py-2 border rounded-md bg-input focus:outline-none focus:ring-2 focus:ring-ring ${
-              errors.password ? 'border-destructive' : 'border-border'
-            }`}
+            className={`w-full px-3 py-2 border rounded-md bg-input transition-colors ${
+              errors.password 
+                ? 'border-destructive focus:border-destructive focus:ring-destructive/20' 
+                : 'border-border focus:border-primary focus:ring-primary/20'
+            } focus:outline-none focus:ring-2`}
             placeholder={t('auth.password_placeholder_simple')}
           />
           {errors.password && (
